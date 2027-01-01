@@ -18,6 +18,14 @@ Where this rule gave a clause that the Targum or the English couldn't follow, th
 - **Meteg next to a vowel.** In the default font (Noto Serif Hebrew), a meteg after a vowel is drawn in the middle of the vowel, so tzeirei + meteg looks like a kamatz (reported in Bereishis 16:8, אֵֽי־מִזֶּה; the text itself was right). The page puts a zero-width joiner between the vowel and the meteg when te'amim are shown, which makes the font set the meteg beside the vowel; copied text drops the joiner again. This affects about 9,000 places (tzeirei 1,092, segol 1,300, kamatz 2,915 and others). build/meteg_test.js draws every vowel + meteg in Noto Serif Hebrew, Frank Ruhl Libre and David Libre and fails if a meteg lands inside a vowel. Mekorot Vilna sets the meteg below the vowel rather than between its dots, with or without the joiner.
 - **Taamey D** (Dec 30, 2026; Ben Denckla, version 1.24, GPL 2 with the font-embedding exception) can be chosen for the Mikra and the Targum. It sets the meteg beside the vowel by itself, and the joiner would push the meteg under the next letter, so the page leaves the joiner out while the Mikra is in Taamey D (on the page and in exports). The font has one weight, so the Weight slider does not change it. License and source: fonts/taamey-d.
 
+## Shnayim Mikra mode (Jan 1, 2027)
+
+- The whole pasuk is shown first and the whole Targum under it. The parts are the same clauses as in the normal view; clause by clause, the Mikra and the Targum share a color. No text or split is changed.
+- Six colors in rotation, starting again at each pasuk. Only three pesukim have seven parts; there the seventh repeats the first color.
+- The color is a light background by default; the drop-down beside the button switches to colored letters.
+- Onkelos departures have a dotted underline in this mode, because the yellow highlight clashes with the colors.
+- English and Rashi go off on entering and return to their earlier state on leaving; both can be turned on inside the mode. "Word by word" and the exports stay with the clause-by-clause view.
+
 ## Hebrew clauses joined, by parsha
 
 In these pesukim, two or more clauses from the rule were shown as a single line. Usually this was because the Targum or the English could not be split at the same point.

@@ -1,6 +1,7 @@
 # To do
 
 ## Done (Oct 20–23)
+- **Shnayim Mikra mode** (Jan 1, 2027): a toolbar button shows each pasuk whole, then its whole Targum, with matching colors (background or letters). See DECISIONS.
 - **Taamey D font** (Dec 30): can be chosen for the Mikra and the Targum in the Typography panel (Aa). The default font is unchanged. See DECISIONS.
 - **Meteg drawn inside the vowel** (Oct 23, report on Bereishis 16:8 אֵֽי): the text was right; the default font drew tzeirei + meteg like a kamatz. Fixed in the page (zero-width joiner). New checks before publishing: build/heb_check.py (Hebrew = Sefaria source, every pasuk) and build/meteg_test.js (no meteg inside a vowel in the page fonts).
 - **62 more glossary words linked to Jastrow** (Oct 23), now that the whole dictionary is downloaded (hand-checked, build/jas-override.json). Then 51 more found by searching the whole dictionary (e.g. אִלֵּין, כְּרוּם יַמָּא). Only 5 words still have none: הֲלָא, אֵפוֹדָא, גַּרְזְנָא, כְּבַר (like), כְּרָא (to buy). אֲסָבוּתָא (Shemos 32:25) was mislabeled as a noun “bad name”: it is the Af‘el infinitive of נסב, “to make them take on”; glossary fixed and linked to נְסַב. List: build/jastrow-links-oct23.md. 10 get a note that Jastrow cites the pasuk with a different reading. Also fixed: the citation of the pasuk being read is highlighted in the entry again.

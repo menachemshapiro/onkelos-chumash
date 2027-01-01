@@ -311,6 +311,27 @@ body.stacked .colhead { display: none; }
 body.stacked .clause { grid-template-columns: 1fr !important; gap: calc(var(--col-gap) / 4); }
 body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
 
+/* Shnayim Mikra ve'Echad Targum: the whole pasuk, then the whole Targum; matching parts share a color (six, in rotation) */
+:root { --sm1: #0b6b62; --sm2: #a8480c; --sm3: #2f4fb0; --sm4: #a3245f; --sm5: #4d6a10; --sm6: #7038a8; --sm-tint: 17%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sm1: #6fd3c4; --sm2: #f2a66b; --sm3: #9db6ff; --sm4: #f597bd; --sm5: #b9d36a; --sm6: #cda6f5; --sm-tint: 24%; } }
+:root[data-theme="dark"] { --sm1: #6fd3c4; --sm2: #f2a66b; --sm3: #9db6ff; --sm4: #f597bd; --sm5: #b9d36a; --sm6: #cda6f5; --sm-tint: 24%; }
+.sm { padding: calc(var(--clause-py) + 8px) 20px 12px; display: grid; gap: 10px; }
+.sm .heb { line-height: calc(var(--heb-lh) + .4); }
+.sm .tg { line-height: calc(var(--tg-lh) + .35); }
+.sm .cell + .cell { border-top: 1px dashed var(--rule); padding-top: 10px; }
+.sm1 { --c: var(--sm1); } .sm2 { --c: var(--sm2); } .sm3 { --c: var(--sm3); } .sm4 { --c: var(--sm4); } .sm5 { --c: var(--sm5); } .sm6 { --c: var(--sm6); }
+.sm-text .smc { color: var(--c); }
+.sm-bg .smc { background: color-mix(in srgb, var(--c) var(--sm-tint), transparent); border-radius: 5px; padding: .04em .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sm-bg .sm .tg, .sm-bg .sm .en { color: var(--ink); }
+/* the yellow Onkelos highlight would fight with the colors: here it is a dotted underline */
+.sm mark, .sm-on .legend mark { background: none; color: inherit; padding: 0; border-radius: 0; text-decoration: underline dotted 2px; text-underline-offset: .28em; }
+.sm-on .colhead { display: none; }
+.sm-pair { display: inline-flex; }
+.sm-pair select { display: none; }
+.sm-on .sm-pair select { display: block; border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; border-left: 0 !important; padding-right: 6px !important; color: var(--targum) !important; border-color: var(--targum) !important; }
+.sm-on .sm-pair button { border-start-end-radius: 0; border-end-end-radius: 0; }
+.sm-on #t-wbw { display: none; }
+
 /* Typography panel */
 .tp-open { font: inherit; font-size: .85rem; border: 1px solid var(--targum); background: var(--surface); color: var(--targum); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
 .tp { position: fixed; z-index: 20; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -357,6 +378,10 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
         </select></span>
         <button id="t-rashi" type="button" aria-pressed="true" title="Show Rashi">Rashi</button>
         <button id="t-wbw" type="button" aria-pressed="false" title="Word-by-word table and notes under each Targum line">Word by word</button>
+        <span class="sm-pair"><button id="t-sm" type="button" aria-pressed="false" title="Shnayim Mikra ve'Echad Targum: the whole pasuk, then the whole Targum, with matching colors">Shnayim Mikra</button><select id="t-smcol" aria-label="How the colors are shown" title="Color the background or the letters">
+          <option value="bg">Background</option>
+          <option value="text">Letters</option>
+        </select></span>
       </div>
       <button id="t-help" class="tp-open ic" type="button" aria-haspopup="dialog" aria-label="Help" title="Help: what this page can do">?</button>
       <button id="t-panel" class="tp-open ic" type="button" aria-expanded="false" aria-controls="tp" aria-label="Typography" title="Typography: fonts, sizes, layout">Aa</button>
@@ -403,6 +428,11 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
       <li><b>English drop-down:</b> <i>Combined</i> is the Metsudah English with Onkelos's wording in [brackets]. <i>Plain</i> takes the brackets out, so the English follows the Hebrew. <i>Onkelos</i> rewrites the English to follow the Targum, with Onkelos's own wording in bold.</li>
       <li><b>Word by word</b> adds an <i>Onkelos word by word</i> drop-down under each line. It shows which English renders each Aramaic word, with short notes where something needs explaining.</li>
     </ul>
+    <h3>Shnayim Mikra ve'Echad Targum</h3>
+    <ul>
+      <li><b>Shnayim Mikra</b> shows each pasuk whole, and then its whole Targum, instead of split into clauses. Each part of the pasuk has the same color as the Targum that translates it. Choose whether the <i>Background</i> or the <i>Letters</i> are colored.</li>
+      <li>English and Rashi are turned off when you go in; you can turn them back on. Where Onkelos departs from a word-for-word translation, there is a dotted underline instead of the highlight. <b>Word by word</b> and exports belong to the clause-by-clause view.</li>
+    </ul>
     <h3>The Targum glossary (beta)</h3>
     <ul><li>Tap any Aramaic word for a card with its parts (prefixes, the word, endings), root, grammatical form, meaning in this pasuk, and dictionary entry. The glossary is new and will have mistakes.</li>
       <li>Where the card shows <b>Jastrow</b>, tap <i>Open entry</i> to read the word's entry in Jastrow's dictionary. It was matched automatically, so now and then it may be the wrong entry.</li></ul>
@@ -417,7 +447,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
       <li><b>Report</b> on a pasuk or a glossary card sends a note about a mistake. If you highlight a word or phrase first, it goes into the report. On the GitHub site (and the home-screen app) the first report asks for a one-time GitHub key; after that, reports go straight from the page as GitHub issues.</li>
       <li>On an iPhone, open the page in Safari and choose <i>Share → Add to Home Screen</i> to use it as an app. It also works offline.</li>
     </ul>
-    <p class="help-ver" id="app-ver">Version 2026.12.30</p>
+    <p class="help-ver" id="app-ver">Version 2027.01.01</p>
   </div>
 </div></div>
 <div class="rep-pop help-pop" id="jas" hidden dir="ltr" lang="en"><div class="rep-card help-card jas-card" role="dialog" aria-modal="true" aria-labelledby="jas-t">
@@ -625,13 +655,28 @@ async function fillWbd(det){
   body.dataset.done = 1;
 }
 document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("wbd") && ev.target.open) fillWbd(ev.target); }, true);
+// ----- Shnayim Mikra ve'Echad Targum: the whole pasuk, then the whole Targum; clause j has the same color in both -----
+let SM_ON = false;
+try { SM_ON = localStorage.getItem("bt-sm") === "1"; } catch (e) {}
+function smHTML(v, a, hebOf, tgOf){
+  const run = f => v.h.map((_, j) => [f(j), j]).filter(([t]) => t.trim())
+    .map(([t, j], k, all) => `<span class="smc sm${j % 6 + 1}">${t.trim()}</span>` + (k < all.length - 1 && !/\u05be$/.test(t.trim()) ? " " : "")).join("");
+  return `<div class="sm">
+      <div class="cell heb">${a ? `<span class="al-in">(${a})</span>` : ""}<span class="vn">${v.n}:</span>${run(hebOf)}${v.p ? `<span class="pet">{${v.p}}</span>` : ""}</div>
+      <div class="cell tg">${run(tgOf)}</div>
+      <div class="cell en"><span class="en-txt">${run(j => mk(enText(v, j)))}</span></div>
+    </div>`;
+}
 function verseHTML(i, trope, par, tools){
   const v = VERSES[i], a = alOf(i, par);
-  const rows = v.h.map((h,j) => {
-    const heb = trope ? METEG(h) : h.replace(TROPE,"").replace(/\s{2,}/g," ");
+  const hebOf = j => trope ? METEG(v.h[j]) : v.h[j].replace(TROPE,"").replace(/\s{2,}/g," ");
+  const tgOf = j => tools && glossHas(v) ? twrap(mk(v.t[j]||"")) : mk(v.t[j]||"");
+  // exports (tools off) keep the clause-by-clause layout
+  const rows = tools && SM_ON ? smHTML(v, a, hebOf, tgOf) : v.h.map((h,j) => {
+    const heb = hebOf(j);
     return `<div class="clause">
       <div class="cell heb"><div class="lbl">מקרא</div>${j===0?`${a?`<span class="al-in">(${a})</span>`:''}<span class="vn">${v.n}:</span>`:''}${heb}${(v.p && j===v.h.length-1)?`<span class="pet">{${v.p}}</span>`:''}</div>
-      <div class="cell tg"><div class="lbl">תרגום</div>${tools && glossHas(v) ? twrap(mk(v.t[j]||"")) : mk(v.t[j]||"")}</div>
+      <div class="cell tg"><div class="lbl">תרגום</div>${tgOf(j)}</div>
       <div class="cell en"><div class="lbl">ENGLISH</div><span class="en-txt">${mk(enText(v, j))}</span>${tools && glossHas(v) ? `<div class="wbx">${wbdHTML(v, j)}</div>` : ""}</div>
     </div>`;
   }).join("");
@@ -1307,6 +1352,23 @@ toggle("t-rashi", on => document.body.classList.toggle("no-rashi", !on));
   b.setAttribute("aria-pressed", on); document.body.classList.toggle("wbw-on", on);
   b.addEventListener("click", () => { on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
     document.body.classList.toggle("wbw-on", on); try { localStorage.setItem("bt-wbw", on ? "1" : "0"); } catch (e) {} }); }
+// Shnayim Mikra mode: English and Rashi go off on the way in, and return to what they were on the way out
+{ const b = document.getElementById("t-sm"), sel = document.getElementById("t-smcol");
+  const isOn = id => document.getElementById(id).getAttribute("aria-pressed") === "true";
+  const want = (id, on) => { if (isOn(id) !== on) document.getElementById(id).click(); };
+  let col = "bg", before = null;
+  try { if (localStorage.getItem("bt-smcol") === "text") col = "text"; } catch (e) {}
+  const colors = () => { document.body.classList.toggle("sm-bg", SM_ON && col === "bg"); document.body.classList.toggle("sm-text", SM_ON && col === "text"); };
+  const mode = () => {
+    b.setAttribute("aria-pressed", SM_ON); document.body.classList.toggle("sm-on", SM_ON); colors();
+    if (SM_ON) { before = { tg: isOn("t-tg"), en: isOn("t-en"), rashi: isOn("t-rashi") }; want("t-tg", true); want("t-en", false); want("t-rashi", false); }
+    else if (before) { want("t-tg", before.tg); want("t-en", before.en); want("t-rashi", before.rashi); before = null; }
+  };
+  sel.value = col;
+  sel.addEventListener("change", () => { col = sel.value; try { localStorage.setItem("bt-smcol", col); } catch (e) {} colors(); });
+  b.addEventListener("click", () => { SM_ON = !SM_ON; try { localStorage.setItem("bt-sm", SM_ON ? "1" : "0"); } catch (e) {} closeGloss(); mode(); render(); });
+  if (SM_ON) mode();
+}
 
 // ---------- Typography panel: live controls, saved per browser ----------
 const HEB_FONTS = [
