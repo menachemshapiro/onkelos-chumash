@@ -359,6 +359,15 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
 .sm-on .sm-pair button { border-start-end-radius: 0; border-end-end-radius: 0; }
 .sm-on #t-wbw { display: none; }
 
+/* toolbar hidden for reading: only a small button in the bottom corner remains, to bring it back */
+.bar-off .bar { display: none; }
+.bar-off .perek, .bar-off .verse { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.bar-show { display: none; position: fixed; z-index: 6; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; padding: 0;
+  place-items: center; border-radius: 999px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--targum); box-shadow: 0 2px 10px rgb(0 0 0 / .16); cursor: pointer; }
+.bar-off .bar-show { display: grid; }
+.bar-show:focus-visible { outline: 2px solid var(--targum); outline-offset: 2px; }
+@media print { .bar-show { display: none !important; } }
+
 /* Typography panel */
 .tp-open { font: inherit; font-size: .85rem; border: 1px solid var(--targum); background: var(--surface); color: var(--targum); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
 .tp { position: fixed; z-index: 20; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -413,6 +422,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
       <button id="t-help" class="tp-open ic" type="button" aria-haspopup="dialog" aria-label="Help" title="Help: what this page can do">?</button>
       <button id="t-panel" class="tp-open ic" type="button" aria-expanded="false" aria-controls="tp" aria-label="Typography" title="Typography: fonts, sizes, layout">Aa</button>
       <button id="t-export" class="tp-open ic" type="button" aria-expanded="false" aria-controls="xp" aria-label="Export" title="Export a PDF"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="t-hide" class="tp-open ic" type="button" aria-label="Hide the toolbar" title="Hide the toolbar"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 10.5 8 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </header>
 
@@ -439,6 +449,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
   </section>
 </div>
 
+<button id="bar-show" class="bar-show" type="button" aria-label="Show the toolbar" title="Show the toolbar"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M3.5 5.5 8 10l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="rep-pop help-pop" id="help" hidden dir="ltr" lang="en"><div class="rep-card help-card" role="dialog" aria-modal="true" aria-labelledby="help-t">
   <div class="rep-h"><b id="help-t">How to use this page</b><button type="button" id="help-x" class="help-x" aria-label="Close">×</button></div>
   <div class="help-body">
@@ -450,6 +461,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
     </ul>
     <h3>What to show</h3>
     <ul>
+      <li><b>⌃</b> (the last button in the toolbar) hides the toolbar, to leave more room for the text. The small round button in the bottom corner brings it back. Your choice is remembered.</li>
       <li><b>Te'amim, Targum, English, Rashi</b> turn each part on or off.</li>
       <li><b>Highlights:</b> where Onkelos departs from a word-for-word translation, the Aramaic is highlighted, and so is the English that explains it.</li>
       <li><b>English drop-down:</b> <i>Combined</i> is the Metsudah English with Onkelos's wording in [brackets]. <i>Plain</i> takes the brackets out, so the English follows the Hebrew. <i>Onkelos</i> rewrites the English to follow the Targum, with Onkelos's own wording in bold.</li>
@@ -474,7 +486,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
       <li><b>Report</b> on a pasuk or a glossary card sends a note about a mistake. If you highlight a word or phrase first, it goes into the report. On the GitHub site (and the home-screen app) the first report asks for a one-time GitHub key; after that, reports go straight from the page as GitHub issues.</li>
       <li>On an iPhone, open the page in Safari and choose <i>Share → Add to Home Screen</i> to use it as an app. It also works offline.</li>
     </ul>
-    <p class="help-ver" id="app-ver">Version 2027.01.01</p>
+    <p class="help-ver" id="app-ver">Version 2027.01.01.2</p>
   </div>
 </div></div>
 <div class="rep-pop help-pop" id="jas" hidden dir="ltr" lang="en"><div class="rep-card help-card jas-card" role="dialog" aria-modal="true" aria-labelledby="jas-t">
@@ -1379,6 +1391,16 @@ toggle("t-rashi", on => document.body.classList.toggle("no-rashi", !on));
   b.setAttribute("aria-pressed", on); document.body.classList.toggle("wbw-on", on);
   b.addEventListener("click", () => { on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
     document.body.classList.toggle("wbw-on", on); try { localStorage.setItem("bt-wbw", on ? "1" : "0"); } catch (e) {} }); }
+// hide the toolbar for reading; the small corner button brings it back
+{ const set = (off, focus) => {
+    holdPlace(); document.body.classList.toggle("bar-off", off);
+    if (off) { setOpen(false); closeExport(); }
+    if (focus) document.getElementById(off ? "bar-show" : "t-hide").focus({ preventScroll: true });
+    try { localStorage.setItem("bt-bar", off ? "off" : "on"); } catch (e) {} };
+  document.getElementById("t-hide").addEventListener("click", () => set(true, true));
+  document.getElementById("bar-show").addEventListener("click", () => set(false, true));
+  try { if (localStorage.getItem("bt-bar") === "off") document.body.classList.add("bar-off"); } catch (e) {}
+}
 // Shnayim Mikra mode: pasuk, Targum, English, Rashi, one under the other; the toolbar buttons turn each part on or off as usual
 { const b = document.getElementById("t-sm"), sel = document.getElementById("t-smcol");
   let col = "bg";

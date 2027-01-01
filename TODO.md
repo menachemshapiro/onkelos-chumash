@@ -1,6 +1,7 @@
 # To do
 
 ## Done (Oct 20–23)
+- **Hide the toolbar** (Jan 1, 2027): the last toolbar button hides the whole bar; a small round button in the bottom corner brings it back. Remembered in the browser.
 - **Shnayim Mikra mode** (Jan 1, 2027): a toolbar button shows each pasuk whole, then its whole Targum, in matching colors (background or letters), with the English and Rashi underneath. See DECISIONS.
 - **Taamey D font** (Dec 30): can be chosen for the Mikra and the Targum in the Typography panel (Aa). The default font is unchanged. See DECISIONS.
 - **Meteg drawn inside the vowel** (Oct 23, report on Bereishis 16:8 אֵֽי): the text was right; the default font drew tzeirei + meteg like a kamatz. Fixed in the page (zero-width joiner). New checks before publishing: build/heb_check.py (Hebrew = Sefaria source, every pasuk) and build/meteg_test.js (no meteg inside a vowel in the page fonts).
