@@ -431,7 +431,7 @@ body.stacked .perek + .verse .clause:first-child .lbl { display: block; }
     <h3>Shnayim Mikra ve'Echad Targum</h3>
     <ul>
       <li><b>Shnayim Mikra</b> shows each pasuk whole, and then its whole Targum, instead of split into clauses. Each part of the pasuk has the same color as the Targum that translates it. Choose whether the <i>Background</i> or the <i>Letters</i> are colored.</li>
-      <li>English and Rashi are turned off when you go in; you can turn them back on. Where Onkelos departs from a word-for-word translation, there is a dotted underline instead of the highlight. <b>Word by word</b> and exports belong to the clause-by-clause view.</li>
+      <li>The English and then Rashi come underneath. Turn either one off with its button at the top. Where Onkelos departs from a word-for-word translation, there is a dotted underline instead of the highlight. <b>Word by word</b> and exports belong to the clause-by-clause view.</li>
     </ul>
     <h3>The Targum glossary (beta)</h3>
     <ul><li>Tap any Aramaic word for a card with its parts (prefixes, the word, endings), root, grammatical form, meaning in this pasuk, and dictionary entry. The glossary is new and will have mistakes.</li>
@@ -1352,17 +1352,13 @@ toggle("t-rashi", on => document.body.classList.toggle("no-rashi", !on));
   b.setAttribute("aria-pressed", on); document.body.classList.toggle("wbw-on", on);
   b.addEventListener("click", () => { on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
     document.body.classList.toggle("wbw-on", on); try { localStorage.setItem("bt-wbw", on ? "1" : "0"); } catch (e) {} }); }
-// Shnayim Mikra mode: English and Rashi go off on the way in, and return to what they were on the way out
+// Shnayim Mikra mode: pasuk, Targum, English, Rashi, one under the other; the toolbar buttons turn each part on or off as usual
 { const b = document.getElementById("t-sm"), sel = document.getElementById("t-smcol");
-  const isOn = id => document.getElementById(id).getAttribute("aria-pressed") === "true";
-  const want = (id, on) => { if (isOn(id) !== on) document.getElementById(id).click(); };
-  let col = "bg", before = null;
+  let col = "bg";
   try { if (localStorage.getItem("bt-smcol") === "text") col = "text"; } catch (e) {}
   const colors = () => { document.body.classList.toggle("sm-bg", SM_ON && col === "bg"); document.body.classList.toggle("sm-text", SM_ON && col === "text"); };
   const mode = () => {
     b.setAttribute("aria-pressed", SM_ON); document.body.classList.toggle("sm-on", SM_ON); colors();
-    if (SM_ON) { before = { tg: isOn("t-tg"), en: isOn("t-en"), rashi: isOn("t-rashi") }; want("t-tg", true); want("t-en", false); want("t-rashi", false); }
-    else if (before) { want("t-tg", before.tg); want("t-en", before.en); want("t-rashi", before.rashi); before = null; }
   };
   sel.value = col;
   sel.addEventListener("change", () => { col = sel.value; try { localStorage.setItem("bt-smcol", col); } catch (e) {} colors(); });

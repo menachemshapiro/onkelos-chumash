@@ -24,7 +24,7 @@ Where this rule gave a clause that the Targum or the English couldn't follow, th
 - Six colors in rotation, starting again at each pasuk. Only three pesukim have seven parts; there the seventh repeats the first color.
 - The color is a light background by default; the drop-down beside the button switches to colored letters.
 - Onkelos departures have a dotted underline in this mode, because the yellow highlight clashes with the colors.
-- English and Rashi go off on entering and return to their earlier state on leaving; both can be turned on inside the mode. "Word by word" and the exports stay with the clause-by-clause view.
+- The English (in the same colors) and then Rashi come under the Targum, on by default; their toolbar buttons turn them off. "Word by word" and the exports stay with the clause-by-clause view.
 
 ## Hebrew clauses joined, by parsha
 
